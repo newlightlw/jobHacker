@@ -1,0 +1,298 @@
+.profile-header {
+  padding: 40rpx 20rpx;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.info-text {
+  font-size: 28rpx;
+  color: #8C8C8C;
+  text-align: center;
+  display: block;
+  padding: 40rpx 0;
+}
+
+.profile-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding-bottom: 100rpx;
+}
+
+/* 用户头部信息 */
+.user-header {
+  display: flex;
+  align-items: center;
+  padding: 60rpx 40rpx 40rpx;
+  color: white;
+  position: relative;
+}
+
+.avatar-section {
+  position: relative;
+  margin-right: 30rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-emoji {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.camera-icon {
+  position: absolute;
+  bottom: -5rpx;
+  right: -5rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #4A90E2;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20rpx;
+  border: 2rpx solid white;
+}
+
+.user-basic {
+  flex: 1;
+}
+
+.username {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.user-title {
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 8rpx;
+}
+
+.user-location {
+  font-size: 24rpx;
+  opacity: 0.7;
+}
+
+.edit-btn {
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28rpx;
+}
+
+/* 统计数据 */
+.stats-section {
+  display: flex;
+  margin: 0 40rpx 40rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  padding: 30rpx 0;
+  backdrop-filter: blur(10rpx);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  color: white;
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+/* 功能菜单 */
+.menu-section {
+  margin: 0 40rpx;
+}
+
+.menu-group {
+  background: white;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+.group-title {
+  padding: 30rpx 40rpx 20rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  position: relative;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  margin-right: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: white;
+}
+
+.user-icon {
+  background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+}
+
+.job-icon {
+  background: linear-gradient(45deg, #4ECDC4, #44A08D);
+}
+
+.test-icon {
+  background: linear-gradient(45deg, #A8E6CF, #7FCDCD);
+}
+
+.skill-icon {
+  background: linear-gradient(45deg, #FFD93D, #FF6B6B);
+}
+
+.resume-icon {
+  background: linear-gradient(45deg, #6C5CE7, #A29BFE);
+}
+
+.upload-icon {
+  background: linear-gradient(45deg, #FD79A8, #FDCB6E);
+}
+
+.growth-icon {
+  background: linear-gradient(45deg, #00B894, #00CEC9);
+}
+
+.menu-content {
+  flex: 1;
+}
+
+.menu-title {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  font-weight: 500;
+}
+
+.menu-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+  margin-left: 20rpx;
+}
+
+.menu-badge {
+  background: #FF6B6B;
+  color: white;
+  font-size: 20rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 20rpx;
+}
+
+/* 完善资料提示 */
+.complete-tip {
+  display: flex;
+  align-items: center;
+  margin: 40rpx;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.tip-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.tip-content {
+  flex: 1;
+  color: white;
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.tip-desc {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.tip-btn {
+  background: white;
+  color: #4A90E2;
+  padding: 16rpx 32rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+/* 动画效果 */
+.menu-item {
+  transition: all 0.3s ease;
+}
+
+.menu-item:active {
+  background: #f8f9fa;
+  transform: scale(0.98);
+}
+
+.tip-btn:active {
+  transform: scale(0.95);
+}

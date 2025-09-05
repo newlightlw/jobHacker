@@ -1,0 +1,274 @@
+<view class="community-container">
+  <!-- 星球头部 -->
+  <view class="planet-header">
+    <view class="planet-bg">
+      <view class="planet-animation">
+        <view class="planet"></view>
+        <view class="stars">
+          <view class="star star1">✨</view>
+          <view class="star star2">⭐</view>
+          <view class="star star3">🌟</view>
+          <view class="star star4">💫</view>
+        </view>
+      </view>
+      <view class="planet-info">
+        <view class="planet-title">好运星球</view>
+        <view class="planet-desc">{{onlineCount}}位求职者正在许愿</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能导航 -->
+  <view class="nav-section">
+    <view class="nav-item {{currentTab === 'wish' ? 'active' : ''}}" bindtap="switchTab" data-tab="wish">
+      <view class="nav-icon wish-icon">🙏</view>
+      <view class="nav-text">许愿池</view>
+    </view>
+    <view class="nav-item {{currentTab === 'thanks' ? 'active' : ''}}" bindtap="switchTab" data-tab="thanks">
+      <view class="nav-icon thanks-icon">🎉</view>
+      <view class="nav-text">还愿墙</view>
+    </view>
+    <view class="nav-item {{currentTab === 'circle' ? 'active' : ''}}" bindtap="switchTab" data-tab="circle">
+      <view class="nav-icon circle-icon">💬</view>
+      <view class="nav-text">交流圈</view>
+    </view>
+    <view class="nav-item {{currentTab === 'rank' ? 'active' : ''}}" bindtap="switchTab" data-tab="rank">
+      <view class="nav-icon rank-icon">🏆</view>
+      <view class="nav-text">排行榜</view>
+    </view>
+  </view>
+
+  <!-- 许愿池 -->
+  <view class="content-section" wx:if="{{currentTab === 'wish'}}">
+    <view class="wish-header">
+      <view class="wish-stats">
+        <view class="stat-item">
+          <view class="stat-number">{{wishStats.total}}</view>
+          <view class="stat-label">总许愿数</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-number">{{wishStats.fulfilled}}</view>
+          <view class="stat-label">已实现</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-number">{{wishStats.rate}}%</view>
+          <view class="stat-label">实现率</view>
+        </view>
+      </view>
+      <view class="make-wish-btn" bindtap="makeWish">
+        <text class="btn-icon">✨</text>
+        <text class="btn-text">许个愿</text>
+      </view>
+    </view>
+
+    <view class="wish-list">
+      <view class="wish-item" wx:for="{{wishList}}" wx:key="id">
+        <view class="wish-avatar">
+          <view class="avatar-emoji">{{item.avatar}}</view>
+          <view class="wish-level">Lv{{item.level}}</view>
+        </view>
+        <view class="wish-content">
+          <view class="wish-user">
+            <text class="username">{{item.username}}</text>
+            <text class="wish-time">{{item.timeAgo}}</text>
+          </view>
+          <view class="wish-text">{{item.content}}</view>
+          <view class="wish-tags">
+            <text class="wish-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">
+              {{tag}}
+            </text>
+          </view>
+          <view class="wish-actions">
+            <view class="action-item" bindtap="blessWish" data-id="{{item.id}}">
+              <text class="action-icon {{item.blessed ? 'blessed' : ''}}">🙏</text>
+              <text class="action-text">{{item.blessCount}}</text>
+            </view>
+            <view class="action-item" bindtap="commentWish" data-id="{{item.id}}">
+              <text class="action-icon">💬</text>
+              <text class="action-text">{{item.commentCount}}</text>
+            </view>
+            <view class="action-item" bindtap="shareWish" data-id="{{item.id}}">
+              <text class="action-icon">📤</text>
+              <text class="action-text">分享</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 还愿墙 -->
+  <view class="content-section" wx:if="{{currentTab === 'thanks'}}">
+    <view class="thanks-header">
+      <view class="thanks-title">🎉 恭喜这些小伙伴愿望成真！</view>
+      <view class="share-success-btn" bindtap="shareSuccess">
+        <text class="btn-text">分享我的成功</text>
+      </view>
+    </view>
+
+    <view class="thanks-list">
+      <view class="thanks-item" wx:for="{{thanksList}}" wx:key="id">
+        <view class="thanks-badge">🏆</view>
+        <view class="thanks-content">
+          <view class="thanks-user">
+            <view class="user-avatar-emoji">{{item.avatar}}</view>
+            <view class="user-info">
+              <view class="username">{{item.username}}</view>
+              <view class="success-type">{{item.successType}}</view>
+            </view>
+            <view class="thanks-time">{{item.timeAgo}}</view>
+          </view>
+          <view class="original-wish">
+            <text class="wish-label">原愿望：</text>
+            <text class="wish-content">{{item.originalWish}}</text>
+          </view>
+          <view class="thanks-story">{{item.story}}</view>
+          <view class="thanks-images" wx:if="{{item.images.length > 0}}">
+            <view class="story-emoji" wx:for="{{item.images}}" wx:for-item="img" wx:key="*this">{{img}}</view>
+          </view>
+          <view class="thanks-actions">
+            <view class="action-item" bindtap="likeStory" data-id="{{item.id}}">
+              <text class="action-icon {{item.liked ? 'liked' : ''}}">❤️</text>
+              <text class="action-text">{{item.likeCount}}</text>
+            </view>
+            <view class="action-item" bindtap="commentStory" data-id="{{item.id}}">
+              <text class="action-icon">💬</text>
+              <text class="action-text">{{item.commentCount}}</text>
+            </view>
+            <view class="action-item" bindtap="encourageOthers" data-id="{{item.id}}">
+              <text class="action-icon">💪</text>
+              <text class="action-text">鼓励</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 交流圈 -->
+  <view class="content-section" wx:if="{{currentTab === 'circle'}}">
+    <view class="circle-header">
+      <view class="topic-tabs">
+        <view class="topic-tab {{currentTopic === 'all' ? 'active' : ''}}" bindtap="switchTopic" data-topic="all">全部</view>
+        <view class="topic-tab {{currentTopic === 'interview' ? 'active' : ''}}" bindtap="switchTopic" data-topic="interview">面试经验</view>
+        <view class="topic-tab {{currentTopic === 'resume' ? 'active' : ''}}" bindtap="switchTopic" data-topic="resume">简历优化</view>
+        <view class="topic-tab {{currentTopic === 'salary' ? 'active' : ''}}" bindtap="switchTopic" data-topic="salary">薪资谈判</view>
+        <view class="topic-tab {{currentTopic === 'career' ? 'active' : ''}}" bindtap="switchTopic" data-topic="career">职业规划</view>
+      </view>
+      <view class="post-btn" bindtap="createPost">
+        <text class="btn-icon">✍️</text>
+        <text class="btn-text">发帖</text>
+      </view>
+    </view>
+
+    <view class="circle-list">
+      <view class="circle-item" wx:for="{{circleList}}" wx:key="id">
+        <view class="post-header">
+          <view class="author-avatar-emoji">{{item.avatar}}</view>
+          <view class="author-info">
+            <view class="author-name">{{item.username}}</view>
+            <view class="post-time">{{item.timeAgo}}</view>
+          </view>
+          <view class="topic-tag">{{item.topicName}}</view>
+        </view>
+        <view class="post-content">
+          <view class="post-title">{{item.title}}</view>
+          <view class="post-text">{{item.content}}</view>
+          <view class="post-images" wx:if="{{item.images.length > 0}}">
+            <view class="post-emoji" wx:for="{{item.images}}" wx:for-item="img" wx:key="*this">{{img}}</view>
+          </view>
+        </view>
+        <view class="post-actions">
+          <view class="action-item" bindtap="likePost" data-id="{{item.id}}">
+            <text class="action-icon {{item.liked ? 'liked' : ''}}">👍</text>
+            <text class="action-text">{{item.likeCount}}</text>
+          </view>
+          <view class="action-item" bindtap="commentPost" data-id="{{item.id}}">
+            <text class="action-icon">💬</text>
+            <text class="action-text">{{item.commentCount}}</text>
+          </view>
+          <view class="action-item" bindtap="collectPost" data-id="{{item.id}}">
+            <text class="action-icon {{item.collected ? 'collected' : ''}}">⭐</text>
+            <text class="action-text">收藏</text>
+          </view>
+          <view class="action-item" bindtap="sharePost" data-id="{{item.id}}">
+            <text class="action-icon">📤</text>
+            <text class="action-text">分享</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 排行榜 -->
+  <view class="content-section" wx:if="{{currentTab === 'rank'}}">
+    <view class="rank-header">
+      <view class="rank-title">🏆 好运星球排行榜</view>
+      <view class="rank-period">
+        <view class="period-tab {{rankPeriod === 'week' ? 'active' : ''}}" bindtap="switchRankPeriod" data-period="week">本周</view>
+        <view class="period-tab {{rankPeriod === 'month' ? 'active' : ''}}" bindtap="switchRankPeriod" data-period="month">本月</view>
+        <view class="period-tab {{rankPeriod === 'all' ? 'active' : ''}}" bindtap="switchRankPeriod" data-period="all">总榜</view>
+      </view>
+    </view>
+
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{rankList}}" wx:key="id">
+        <view class="rank-number rank-{{index + 1}}">
+          <text wx:if="{{index < 3}}">{{['🥇', '🥈', '🥉'][index]}}</text>
+          <text wx:else>{{index + 1}}</text>
+        </view>
+        <view class="rank-avatar-emoji">{{item.avatar}}</view>
+        <view class="rank-info">
+          <view class="rank-username">{{item.username}}</view>
+          <view class="rank-desc">{{item.description}}</view>
+        </view>
+        <view class="rank-score">
+          <view class="score-number">{{item.score}}</view>
+          <view class="score-label">好运值</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="my-rank">
+      <view class="my-rank-title">我的排名</view>
+      <view class="my-rank-info">
+        <view class="my-rank-number">#{{myRank.rank}}</view>
+        <view class="my-rank-score">{{myRank.score}}好运值</view>
+        <view class="rank-up-btn" bindtap="howToRankUp">如何提升？</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮按钮 -->
+  <view class="float-actions">
+    <view class="float-btn" bindtap="quickWish">
+      <text class="float-icon">✨</text>
+    </view>
+  </view>
+</view>
+
+<!-- 许愿弹窗 -->
+<view class="wish-modal" wx:if="{{showWishModal}}">
+  <view class="modal-mask" bindtap="closeWishModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <view class="modal-title">许个愿望 ✨</view>
+      <view class="modal-close" bindtap="closeWishModal">×</view>
+    </view>
+    <view class="modal-body">
+      <textarea class="wish-input" placeholder="说出你的求职愿望..." value="{{wishContent}}" bindinput="onWishInput" maxlength="200"></textarea>
+      <view class="wish-tags-section">
+        <view class="tags-title">选择标签：</view>
+        <view class="tags-list">
+          <view class="tag-item {{item.selected ? 'selected' : ''}}" wx:for="{{wishTags}}" wx:key="id" bindtap="selectWishTag" data-id="{{item.id}}">
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="cancel-btn" bindtap="closeWishModal">取消</view>
+      <view class="confirm-btn" bindtap="submitWish">许愿</view>
+    </view>
+  </view>
+</view>

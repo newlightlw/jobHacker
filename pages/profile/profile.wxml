@@ -1,0 +1,121 @@
+<view class="profile-container">
+  <!-- 用户头像和基本信息 -->
+  <view class="user-header">
+    <view class="avatar-section">
+      <view class="avatar-emoji" bindtap="chooseAvatar">{{userInfo.avatar || '😀'}}</view>
+      <view class="camera-icon" bindtap="chooseAvatar">
+        <text class="iconfont icon-camera"></text>
+      </view>
+    </view>
+    <view class="user-basic">
+      <view class="username">{{userInfo.nickname || '设置昵称'}}</view>
+      <view class="user-title">{{userInfo.jobTitle || '求职者'}}</view>
+      <view class="user-location">{{userInfo.location || '设置所在地'}}</view>
+    </view>
+    <view class="edit-btn" bindtap="editProfile">
+      <text class="iconfont icon-edit"></text>
+    </view>
+  </view>
+
+  <!-- 快速统计 -->
+  <view class="stats-section">
+    <view class="stat-item">
+      <view class="stat-number">{{stats.resumeScore}}</view>
+      <view class="stat-label">简历评分</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-number">{{stats.skillCount}}</view>
+      <view class="stat-label">掌握技能</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-number">{{stats.completeness}}%</view>
+      <view class="stat-label">资料完整度</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="group-title">个人信息</view>
+      <view class="menu-item" bindtap="goToBasicInfo">
+        <view class="menu-icon user-icon"></view>
+        <view class="menu-content">
+          <view class="menu-title">基本信息</view>
+          <view class="menu-desc">完善个人基础资料</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToJobIntent">
+        <view class="menu-icon job-icon"></view>
+        <view class="menu-content">
+          <view class="menu-title">求职意向</view>
+          <view class="menu-desc">设置期望职位和薪资</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="group-title">能力评估</view>
+      <view class="menu-item" bindtap="goToPersonalityTest">
+        <view class="menu-icon test-icon"></view>
+        <view class="menu-content">
+          <view class="menu-title">性格测试</view>
+          <view class="menu-desc">{{personalityResult || 'MBTI职业性格测试'}}</view>
+        </view>
+        <view class="menu-badge" wx:if="{{!personalityResult}}">未测试</view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="goToSkillAssessment">
+        <view class="menu-icon skill-icon"></view>
+        <view class="menu-content">
+          <view class="menu-title">技能评估</view>
+          <view class="menu-desc">评估专业技能水平</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="group-title">简历管理</view>
+      <view class="menu-item" bindtap="goToResumeManage">
+        <view class="menu-icon resume-icon"></view>
+        <view class="menu-content">
+          <view class="menu-title">我的简历</view>
+          <view class="menu-desc">{{resumeCount}}份简历</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="uploadResume">
+        <view class="menu-icon upload-icon"></view>
+        <view class="menu-content">
+          <view class="menu-title">上传简历</view>
+          <view class="menu-desc">智能解析简历内容</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="group-title">成长记录</view>
+      <view class="menu-item" bindtap="goToGrowthRecord">
+        <view class="menu-icon growth-icon"></view>
+        <view class="menu-content">
+          <view class="menu-title">成长轨迹</view>
+          <view class="menu-desc">查看学习和求职历程</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完善资料提示 -->
+  <view class="complete-tip" wx:if="{{stats.completeness < 80}}">
+    <view class="tip-icon">💡</view>
+    <view class="tip-content">
+      <view class="tip-title">完善资料，提升匹配度</view>
+      <view class="tip-desc">资料越完整，越容易获得好运势和精准推荐</view>
+    </view>
+    <view class="tip-btn" bindtap="completeProfile">去完善</view>
+  </view>
+</view>

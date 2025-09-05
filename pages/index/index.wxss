@@ -1,0 +1,590 @@
+/* 问候区域 */
+.greeting-section {
+  padding: 40rpx 20rpx 20rpx;
+  text-align: center;
+}
+
+.greeting-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.date-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+/* 运势卡片 */
+.fortune-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #FFFFFF;
+}
+
+.fortune-card .card-title {
+  color: #FFFFFF;
+}
+
+.fortune-summary {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.fortune-tip {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 20rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  flex: 1;
+}
+
+.fortune-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+}
+
+.detail-label {
+  margin-right: 10rpx;
+}
+
+.lucky-color {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  margin: 0 10rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.lucky-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+/* 面试宜忌卡片 */
+.advice-section {
+  margin-bottom: 20rpx;
+}
+
+.advice-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 15rpx;
+}
+
+.advice-title.good {
+  color: #52C41A;
+}
+
+.advice-title.bad {
+  color: #FF4D4F;
+}
+
+.advice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.advice-item {
+  background: #F8F9FA;
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #E8E8E8;
+}
+
+.advice-text {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+/* 任务卡片 */
+.task-progress {
+  font-size: 28rpx;
+  color: #4A90E2;
+  font-weight: 600;
+}
+
+.task-list {
+  margin-top: 20rpx;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.task-item.completed {
+  background: #F6FFED;
+  border: 2rpx solid #B7EB8F;
+}
+
+.task-item.pending {
+  background: #FFFFFF;
+  border: 2rpx solid #E8E8E8;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.task-checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #D9D9D9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.task-checkbox.checked {
+  background: #52C41A;
+  border-color: #52C41A;
+}
+
+.checkmark {
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-text {
+  font-size: 30rpx;
+  color: #333333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.task-text.completed-text {
+  text-decoration: line-through;
+  color: #8C8C8C;
+}
+
+.task-reward {
+  font-size: 24rpx;
+  color: #FAAD14;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #52C41A;
+}
+
+.status-text.pending {
+  color: #8C8C8C;
+}
+
+.total-reward {
+  text-align: center;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.reward-number {
+  color: #FAAD14;
+  font-weight: bold;
+  font-size: 32rpx;
+}
+
+/* 匹配度分析 */
+.match-input {
+  margin-bottom: 20rpx;
+}
+
+.company-input,
+.position-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #E8E8E8;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background: #FFFFFF;
+}
+
+.match-result {
+  background: #F8F9FA;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+
+.match-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.score-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4A90E2;
+  margin-left: 10rpx;
+}
+
+.analysis-text {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.suggestions-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.suggestion-item {
+  margin-bottom: 8rpx;
+}
+
+.suggestion-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* 最近动态 */
+.update-list {
+  margin-top: 20rpx;
+}
+
+.update-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.update-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.update-avatar-emoji {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.update-content {
+  flex: 1;
+}
+
+.update-text {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+  margin-bottom: 5rpx;
+  line-height: 1.4;
+}
+
+.update-time {
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx 20rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  margin: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.action-item:active {
+  background: #F8F9FA;
+  transform: scale(0.95);
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+/* 好运锦囊样式 */
+.lucky-bags-card {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.1) 100%);
+  border: 2rpx solid rgba(255, 215, 0, 0.3);
+}
+
+.bags-hint {
+  font-size: 24rpx;
+  color: #FF8C00;
+  font-weight: 500;
+}
+
+.lucky-bags-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.lucky-bag {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  border: 2rpx solid rgba(255, 215, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.lucky-bag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.lucky-bag:active::before {
+  left: 100%;
+}
+
+.lucky-bag:active {
+  transform: scale(0.95);
+}
+
+.lucky-bag.opened {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+  border-color: #FFD700;
+  box-shadow: 0 8rpx 24rpx rgba(255, 215, 0, 0.3);
+}
+
+.bag-icon {
+  margin-bottom: 12rpx;
+}
+
+.bag-emoji {
+  font-size: 48rpx;
+  display: block;
+}
+
+.bag-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.bag-status {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.lucky-bag.opened .bag-status {
+  color: #FF8C00;
+  font-weight: 500;
+}
+
+/* 锦囊内容展示区 */
+.bag-content-area {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 220, 0.95) 100%);
+  border-radius: 20rpx;
+  padding: 0;
+  margin-top: 20rpx;
+  border: 2rpx solid rgba(255, 215, 0, 0.3);
+  backdrop-filter: blur(10rpx);
+  animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid rgba(255, 215, 0, 0.2);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.1) 100%);
+}
+
+.content-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FF8C00;
+}
+
+.close-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  font-size: 32rpx;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-btn:active {
+  background: rgba(255, 215, 0, 0.2);
+  color: #FF8C00;
+}
+
+.content-body {
+  padding: 24rpx;
+}
+
+.content-icon {
+  font-size: 64rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.content-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.content-tips {
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.tips-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FF8C00;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.tip-item {
+  margin-bottom: 8rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.content-reward {
+  text-align: center;
+  padding: 16rpx;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+  border-radius: 12rpx;
+}
+
+.reward-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FF8C00;
+}
+
+/* 动画效果 */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-item {
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fortune-card {
+  animation: fadeInScale 0.6s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

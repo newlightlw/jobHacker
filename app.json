@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/fortune/fortune",
+    "pages/skills/skills",
+    "pages/community/community",
+    "pages/chat/chat"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "好运offer",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F9FA"
+  },
+  "tabBar": {
+    "color": "#8A8A8A",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "好运指南"
+      },
+      {
+        "pagePath": "pages/skills/skills",
+        "text": "技能加油站"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "好运星球"
+      },
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "星语AI"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人档案"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

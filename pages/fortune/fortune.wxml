@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">详细运势</text>
+  </view>
+  
+  <view class="card">
+    <view class="card-body">
+      <text class="info-text">功能开发中，敬请期待...</text>
+    </view>
+  </view>
+</view>

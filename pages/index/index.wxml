@@ -1,0 +1,193 @@
+<view class="container">
+  <!-- 顶部问候区域 -->
+  <view class="greeting-section">
+    <view class="greeting-text">{{greetingText}}</view>
+    <view class="date-text">{{todayDate}}</view>
+  </view>
+
+  <!-- 今日运势卡片 -->
+  <view class="card fortune-card">
+    <view class="card-header">
+      <view class="card-title flex-between">
+        <text>今日运势</text>
+        <view class="fortune-score">{{todayFortune.score}}分</view>
+      </view>
+    </view>
+    <view class="card-body">
+      <view class="fortune-summary">{{todayFortune.summary}}</view>
+      <view class="fortune-tip mt-20">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">{{todayFortune.tip}}</text>
+      </view>
+      <view class="fortune-details mt-20">
+        <view class="detail-item">
+          <text class="detail-label">幸运颜色：</text>
+          <view class="lucky-color" style="background-color: {{todayFortune.luckyColor}}"></view>
+          <text class="detail-value">{{todayFortune.luckyColorName}}</text>
+        </view>
+        <view class="detail-item mt-10">
+          <text class="detail-label">幸运数字：</text>
+          <text class="detail-value lucky-number">{{todayFortune.luckyNumber}}</text>
+        </view>
+      </view>
+      <button class="btn btn-primary btn-small mt-20" bindtap="goToFortune">查看详细运势</button>
+    </view>
+  </view>
+
+  <!-- 面试宜忌卡片 -->
+  <view class="card advice-card">
+    <view class="card-header">
+      <view class="card-title">今日面试宜忌</view>
+    </view>
+    <view class="card-body">
+      <view class="advice-section">
+        <view class="advice-title good">✅ 宜</view>
+        <view class="advice-list">
+          <view class="advice-item" wx:for="{{todayAdvice.good}}" wx:key="index">
+            <text class="advice-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="advice-section mt-20">
+        <view class="advice-title bad">❌ 忌</view>
+        <view class="advice-list">
+          <view class="advice-item" wx:for="{{todayAdvice.bad}}" wx:key="index">
+            <text class="advice-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 好运锦囊卡片 -->
+  <view class="card lucky-bags-card">
+    <view class="card-header">
+      <view class="card-title flex-between">
+        <text>今日好运锦囊</text>
+        <text class="bags-hint">点击开启锦囊</text>
+      </view>
+    </view>
+    <view class="card-body">
+      <view class="lucky-bags-container">
+        <view class="lucky-bag {{item.opened ? 'opened' : ''}}" 
+              wx:for="{{luckyBags}}" wx:key="id" 
+              bindtap="openLuckyBag" data-id="{{item.id}}">
+          <view class="bag-icon">
+            <text class="bag-emoji">{{item.opened ? '📖' : '🎁'}}</text>
+          </view>
+          <view class="bag-title">{{item.title}}</view>
+          <view class="bag-status">
+            <text wx:if="{{item.opened}}">已开启</text>
+            <text wx:else>未开启</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 锦囊内容展示区 -->
+      <view class="bag-content-area" wx:if="{{selectedBag}}">
+        <view class="content-header">
+          <text class="content-title">{{selectedBag.title}}</text>
+          <button class="close-btn" bindtap="closeBagContent">×</button>
+        </view>
+        <view class="content-body">
+          <view class="content-icon">{{selectedBag.icon}}</view>
+          <view class="content-text">{{selectedBag.content}}</view>
+          <view class="content-tips" wx:if="{{selectedBag.tips.length > 0}}">
+            <text class="tips-title">💡 小贴士：</text>
+            <view class="tip-item" wx:for="{{selectedBag.tips}}" wx:key="index">
+              <text class="tip-text">• {{item}}</text>
+            </view>
+          </view>
+          <view class="content-reward">
+            <text class="reward-text">开启奖励：+{{selectedBag.reward}} 好运值</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="total-reward mt-20">
+        <text>今日已获得好运值：</text>
+        <text class="reward-number">{{todayReward}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公司匹配度分析 -->
+  <view class="card match-card">
+    <view class="card-header">
+      <view class="card-title">公司匹配度分析</view>
+    </view>
+    <view class="card-body">
+      <view class="match-input">
+        <input class="company-input" 
+               placeholder="输入公司名称" 
+               bindinput="onCompanyInput" 
+               value="{{companyName}}"/>
+        <input class="position-input mt-10" 
+               placeholder="输入岗位名称" 
+               bindinput="onPositionInput" 
+               value="{{positionName}}"/>
+        <button class="btn btn-primary btn-medium mt-20" 
+                bindtap="analyzeMatch" 
+                disabled="{{!companyName || !positionName}}">
+          开始分析
+        </button>
+      </view>
+      <view class="match-result" wx:if="{{matchResult}}">
+        <view class="match-score">
+          <text class="score-label">匹配度：</text>
+          <text class="score-value">{{matchResult.score}}%</text>
+        </view>
+        <view class="match-analysis mt-20">
+          <text class="analysis-text">{{matchResult.analysis}}</text>
+        </view>
+        <view class="match-suggestions mt-20" wx:if="{{matchResult.suggestions.length > 0}}">
+          <text class="suggestions-title">提升建议：</text>
+          <view class="suggestion-item" wx:for="{{matchResult.suggestions}}" wx:key="index">
+            <text class="suggestion-text">• {{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近动态 -->
+  <view class="card updates-card">
+    <view class="card-header">
+      <view class="card-title">好运星球最新动态</view>
+    </view>
+    <view class="card-body">
+      <view class="update-list">
+        <view class="update-item" wx:for="{{recentUpdates}}" wx:key="id">
+          <view class="update-avatar-emoji">{{item.avatar}}</view>
+          <view class="update-content">
+            <text class="update-text">{{item.content}}</text>
+            <text class="update-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+      <button class="btn btn-secondary btn-small mt-20" bindtap="goToCommunity">
+        查看更多动态
+      </button>
+    </view>
+  </view>
+
+  <!-- 快捷操作区 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToSkillAnalysis">
+      <view class="action-icon">🎯</view>
+      <text class="action-text">技能分析</text>
+    </view>
+    <view class="action-item" bindtap="goToJobMatch">
+      <view class="action-icon">🔍</view>
+      <text class="action-text">岗位匹配</text>
+    </view>
+    <view class="action-item" bindtap="goToAIChat">
+      <view class="action-icon">🤖</view>
+      <text class="action-text">AI陪伴</text>
+    </view>
+    <view class="action-item" bindtap="goToCommunity">
+      <view class="action-icon">🌟</view>
+      <text class="action-text">许愿墙</text>
+    </view>
+  </view>
+</view>

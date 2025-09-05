@@ -1,0 +1,251 @@
+<view class="chat-container">
+  <!-- 顶部导航 -->
+  <view class="chat-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="ai-avatar">
+        <view class="avatar-emoji">🤖</view>
+        <view class="avatar-status {{aiStatus}}"></view>
+      </view>
+      <view class="ai-info">
+        <text class="ai-name">星语小助手</text>
+        <text class="ai-desc">{{aiStatusText}}</text>
+      </view>
+      <view class="header-actions">
+        <text class="action-btn" bindtap="onSettingsTap">⚙️</text>
+        <text class="action-btn" bindtap="onHistoryTap">📋</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能卡片 -->
+  <view class="quick-actions">
+    <scroll-view class="actions-scroll" scroll-x="true">
+      <view class="actions-content">
+        <view 
+          class="action-card {{item.active ? 'active' : ''}}"
+          wx:for="{{quickActions}}"
+          wx:key="id"
+          bindtap="onQuickActionTap"
+          data-action="{{item}}"
+        >
+          <view class="card-icon">{{item.icon}}</view>
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 聊天消息区域 -->
+  <scroll-view 
+    class="chat-messages" 
+    scroll-y="true" 
+    scroll-top="{{scrollTop}}"
+    scroll-into-view="{{scrollIntoView}}"
+  >
+    <view class="messages-content">
+      <!-- 欢迎消息 -->
+      <view class="welcome-message" wx:if="{{showWelcome}}">
+        <view class="welcome-card">
+          <view class="welcome-icon">🌟</view>
+          <text class="welcome-title">你好！我是星语小助手</text>
+          <text class="welcome-desc">我可以为你提供情绪陪伴、求职建议和趣味互动，有什么想聊的吗？</text>
+          <view class="welcome-suggestions">
+            <text 
+              class="suggestion-item"
+              wx:for="{{welcomeSuggestions}}"
+              wx:key="*this"
+              bindtap="onSuggestionTap"
+              data-text="{{item}}"
+            >
+              {{item}}
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 消息列表 -->
+      <view 
+        class="message-item {{item.type}}"
+        wx:for="{{messages}}"
+        wx:key="id"
+        id="message-{{item.id}}"
+      >
+        <!-- AI消息 -->
+        <view class="message-ai" wx:if="{{item.type === 'ai'}}">
+          <view class="ai-avatar-small">
+            <view class="avatar-small-emoji">🤖</view>
+          </view>
+          <view class="message-content">
+            <view class="message-bubble ai-bubble">
+              <text class="message-text">{{item.content}}</text>
+              <!-- 特殊消息类型 -->
+              <view class="message-extra" wx:if="{{item.extra}}">
+                <!-- 情绪分析结果 -->
+                <view class="emotion-result" wx:if="{{item.extra.type === 'emotion'}}">
+                  <text class="emotion-title">情绪分析：</text>
+                  <view class="emotion-tags">
+                    <text 
+                      class="emotion-tag {{tag.level}}"
+                      wx:for="{{item.extra.emotions}}"
+                      wx:for-item="tag"
+                      wx:key="name"
+                    >
+                      {{tag.name}} {{tag.score}}%
+                    </text>
+                  </view>
+                </view>
+                <!-- 求职建议 -->
+                <view class="job-advice" wx:if="{{item.extra.type === 'advice'}}">
+                  <view class="advice-item" wx:for="{{item.extra.tips}}" wx:key="*this" wx:for-item="tip">
+                    <text class="advice-text">💡 {{tip}}</text>
+                  </view>
+                </view>
+                <!-- 互动游戏 -->
+                <view class="interactive-game" wx:if="{{item.extra.type === 'game'}}">
+                  <text class="game-title">{{item.extra.title}}</text>
+                  <view class="game-options">
+                    <button 
+                      class="game-option"
+                      wx:for="{{item.extra.options}}"
+                      wx:key="*this"
+                      wx:for-item="option"
+                      bindtap="onGameOptionTap"
+                      data-option="{{option}}"
+                      data-game="{{item.extra.gameId}}"
+                    >
+                      {{option}}
+                    </button>
+                  </view>
+                </view>
+              </view>
+            </view>
+            <text class="message-time">{{item.time}}</text>
+          </view>
+        </view>
+
+        <!-- 用户消息 -->
+        <view class="message-user" wx:if="{{item.type === 'user'}}">
+          <view class="message-content">
+            <view class="message-bubble user-bubble">
+              <text class="message-text">{{item.content}}</text>
+            </view>
+            <text class="message-time">{{item.time}}</text>
+          </view>
+          <view class="user-avatar">
+            <view class="user-avatar-emoji">{{userInfo.avatarUrl || '😀'}}</view>
+          </view>
+        </view>
+
+        <!-- 系统消息 -->
+        <view class="message-system" wx:if="{{item.type === 'system'}}">
+          <text class="system-text">{{item.content}}</text>
+        </view>
+      </view>
+
+      <!-- AI正在输入 -->
+      <view class="typing-indicator" wx:if="{{isAiTyping}}">
+        <view class="ai-avatar-small">
+          <view class="avatar-small-emoji">🤖</view>
+        </view>
+        <view class="typing-content">
+          <view class="typing-bubble">
+            <view class="typing-dots">
+              <view class="dot"></view>
+              <view class="dot"></view>
+              <view class="dot"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="chat-input">
+    <view class="input-container">
+      <view class="input-actions">
+        <text class="input-btn" bindtap="onVoiceInputTap">🎤</text>
+        <text class="input-btn" bindtap="onEmojiTap">😊</text>
+      </view>
+      <input 
+        class="input-field"
+        type="text"
+        placeholder="说点什么吧..."
+        value="{{inputText}}"
+        bindinput="onInputChange"
+        bindconfirm="onSendMessage"
+        confirm-type="send"
+        cursor-spacing="20"
+      />
+      <button 
+        class="send-btn {{inputText.length > 0 ? 'active' : ''}}"
+        bindtap="onSendMessage"
+        disabled="{{inputText.length === 0}}"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+</view>
+
+<!-- 表情选择器 -->
+<view class="emoji-picker {{showEmojiPicker ? 'show' : ''}}" bindtap="closeEmojiPicker">
+  <view class="emoji-content" catchtap="stopPropagation">
+    <view class="emoji-header">
+      <text class="emoji-title">选择表情</text>
+      <text class="emoji-close" bindtap="closeEmojiPicker">×</text>
+    </view>
+    <view class="emoji-grid">
+      <text 
+        class="emoji-item"
+        wx:for="{{emojiList}}"
+        wx:key="*this"
+        bindtap="onEmojiSelect"
+        data-emoji="{{item}}"
+      >
+        {{item}}
+      </text>
+    </view>
+  </view>
+</view>
+
+<!-- 设置弹窗 -->
+<view class="settings-modal {{showSettings ? 'show' : ''}}" bindtap="closeSettings">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">AI设置</text>
+      <text class="modal-close" bindtap="closeSettings">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="setting-item">
+        <text class="setting-label">AI性格</text>
+        <picker bindchange="onPersonalityChange" value="{{personalityIndex}}" range="{{personalityOptions}}">
+          <view class="setting-value">
+            {{personalityOptions[personalityIndex]}} ▼
+          </view>
+        </picker>
+      </view>
+      <view class="setting-item">
+        <text class="setting-label">回复速度</text>
+        <slider 
+          class="setting-slider"
+          min="1"
+          max="5"
+          value="{{replySpeed}}"
+          bindchange="onReplySpeedChange"
+          show-value
+        />
+      </view>
+      <view class="setting-item">
+        <text class="setting-label">消息提醒</text>
+        <switch 
+          class="setting-switch"
+          checked="{{enableNotification}}"
+          bindchange="onNotificationChange"
+        />
+      </view>
+    </view>
+  </view>
+</view>

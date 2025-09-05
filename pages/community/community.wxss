@@ -1,0 +1,882 @@
+.community-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding-bottom: 100rpx;
+}
+
+/* 星球头部 */
+.planet-header {
+  padding: 60rpx 40rpx 40rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.planet-bg {
+  position: relative;
+  z-index: 2;
+}
+
+.planet-animation {
+  position: relative;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.planet {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(45deg, #FFD93D, #FF6B6B);
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 40rpx rgba(255, 217, 61, 0.6);
+  animation: planetRotate 10s linear infinite;
+}
+
+@keyframes planetRotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.star {
+  position: absolute;
+  font-size: 30rpx;
+  animation: starTwinkle 2s ease-in-out infinite alternate;
+}
+
+.star1 { top: 20rpx; left: 20%; animation-delay: 0s; }
+.star2 { top: 40rpx; right: 15%; animation-delay: 0.5s; }
+.star3 { bottom: 30rpx; left: 15%; animation-delay: 1s; }
+.star4 { bottom: 20rpx; right: 25%; animation-delay: 1.5s; }
+
+@keyframes starTwinkle {
+  from { opacity: 0.3; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.planet-info {
+  text-align: center;
+  color: white;
+}
+
+.planet-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.planet-desc {
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+/* 导航栏 */
+.nav-section {
+  display: flex;
+  margin: 0 40rpx 30rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 25rpx;
+  padding: 10rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 10rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.nav-item.active {
+  background: white;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.nav-icon {
+  font-size: 32rpx;
+  margin-bottom: 8rpx;
+}
+
+.nav-text {
+  font-size: 24rpx;
+  color: white;
+  font-weight: 500;
+}
+
+.nav-item.active .nav-text {
+  color: #4A90E2;
+}
+
+/* 内容区域 */
+.content-section {
+  margin: 0 40rpx;
+}
+
+/* 许愿池样式 */
+.wish-header {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wish-stats {
+  display: flex;
+  gap: 40rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #4A90E2;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.make-wish-btn {
+  background: linear-gradient(45deg, #FFD93D, #FF6B6B);
+  color: white;
+  padding: 20rpx 30rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-weight: bold;
+}
+
+.wish-list {
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.wish-item {
+  display: flex;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.wish-item:last-child {
+  border-bottom: none;
+}
+
+.wish-avatar {
+  position: relative;
+  margin-right: 20rpx;
+}
+
+.wish-avatar image {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+}
+
+.wish-level {
+  position: absolute;
+  bottom: -5rpx;
+  right: -5rpx;
+  background: #FFD93D;
+  color: white;
+  font-size: 18rpx;
+  padding: 4rpx 8rpx;
+  border-radius: 10rpx;
+  font-weight: bold;
+}
+
+.wish-content {
+  flex: 1;
+}
+
+.wish-user {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.username {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.wish-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.wish-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 15rpx;
+}
+
+.wish-tags {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.wish-tag {
+  background: #f0f8ff;
+  color: #4A90E2;
+  font-size: 22rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.wish-actions {
+  display: flex;
+  gap: 30rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.action-icon {
+  font-size: 28rpx;
+}
+
+.action-icon.blessed {
+  color: #FFD93D;
+}
+
+.action-icon.liked {
+  color: #FF6B6B;
+}
+
+.action-icon.collected {
+  color: #FFD93D;
+}
+
+/* 还愿墙样式 */
+.thanks-header {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.thanks-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.share-success-btn {
+  background: linear-gradient(45deg, #00B894, #00CEC9);
+  color: white;
+  padding: 20rpx 40rpx;
+  border-radius: 40rpx;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.thanks-list {
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.thanks-item {
+  position: relative;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.thanks-item:last-child {
+  border-bottom: none;
+}
+
+.thanks-badge {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  font-size: 40rpx;
+}
+
+.thanks-user {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.user-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  margin-right: 15rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.success-type {
+  font-size: 24rpx;
+  color: #00B894;
+  font-weight: bold;
+}
+
+.thanks-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.original-wish {
+  background: #f8f9fa;
+  padding: 20rpx;
+  border-radius: 15rpx;
+  margin-bottom: 15rpx;
+  font-size: 26rpx;
+}
+
+.wish-label {
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.wish-content {
+  color: #333;
+}
+
+.thanks-story {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 15rpx;
+}
+
+.thanks-images {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.story-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+}
+
+/* 交流圈样式 */
+.circle-header {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.topic-tabs {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+
+.topic-tab {
+  background: #f8f9fa;
+  color: #666;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.topic-tab.active {
+  background: #4A90E2;
+  color: white;
+}
+
+.post-btn {
+  background: linear-gradient(45deg, #6C5CE7, #A29BFE);
+  color: white;
+  padding: 20rpx 30rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  font-weight: bold;
+}
+
+.circle-list {
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.circle-item {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.circle-item:last-child {
+  border-bottom: none;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.author-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  margin-right: 15rpx;
+}
+
+.author-info {
+  flex: 1;
+}
+
+.author-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.post-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.topic-tag {
+  background: #e3f2fd;
+  color: #1976d2;
+  font-size: 22rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.post-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.post-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15rpx;
+}
+
+.post-images {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.post-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+}
+
+/* 排行榜样式 */
+.rank-header {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.rank-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.rank-period {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.period-tab {
+  background: #f8f9fa;
+  color: #666;
+  padding: 12rpx 30rpx;
+  border-radius: 25rpx;
+  font-size: 26rpx;
+}
+
+.period-tab.active {
+  background: #FFD93D;
+  color: white;
+}
+
+.rank-list {
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 30rpx;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-number {
+  width: 60rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-right: 20rpx;
+}
+
+.rank-1, .rank-2, .rank-3 {
+  font-size: 40rpx;
+}
+
+.rank-avatar {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 35rpx;
+  margin-right: 20rpx;
+}
+
+.rank-info {
+  flex: 1;
+}
+
+.rank-username {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.rank-desc {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.rank-score {
+  text-align: center;
+}
+
+.score-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFD93D;
+  margin-bottom: 5rpx;
+}
+
+.score-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.my-rank {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.my-rank-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.my-rank-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.my-rank-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #4A90E2;
+}
+
+.my-rank-score {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.rank-up-btn {
+  background: #FFD93D;
+  color: white;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 悬浮按钮 */
+.float-actions {
+  position: fixed;
+  bottom: 120rpx;
+  right: 40rpx;
+  z-index: 100;
+}
+
+.float-btn {
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(45deg, #FFD93D, #FF6B6B);
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 30rpx rgba(255, 107, 107, 0.4);
+  animation: floatBounce 2s ease-in-out infinite;
+}
+
+@keyframes floatBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+.float-icon {
+  font-size: 40rpx;
+  color: white;
+}
+
+/* 许愿弹窗 */
+.wish-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20rpx;
+  width: 600rpx;
+  max-height: 80vh;
+  position: relative;
+  z-index: 1001;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.wish-input {
+  width: 100%;
+  min-height: 200rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+}
+
+.wish-tags-section {
+  margin-bottom: 20rpx;
+}
+
+.tags-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.tag-item {
+  background: #f8f9fa;
+  color: #666;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  border: 2rpx solid transparent;
+}
+
+.tag-item.selected {
+  background: #e3f2fd;
+  color: #1976d2;
+  border-color: #1976d2;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: #f8f9fa;
+  color: #666;
+  padding: 20rpx;
+  border-radius: 15rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.confirm-btn {
+  flex: 1;
+  background: linear-gradient(45deg, #FFD93D, #FF6B6B);
+  color: white;
+  padding: 20rpx;
+  border-radius: 15rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+/* 动画效果 */
+.nav-item, .action-item, .float-btn, .make-wish-btn, .post-btn {
+  transition: all 0.3s ease;
+}
+
+.nav-item:active, .action-item:active, .float-btn:active {
+  transform: scale(0.95);
+}
+
+.make-wish-btn:active, .post-btn:active {
+  transform: scale(0.98);
+}
+
+/* Emoji头像样式 */
+.avatar-emoji {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.user-avatar-emoji {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  margin-right: 20rpx;
+}
+
+.author-avatar-emoji {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  margin-right: 20rpx;
+}
+
+.rank-avatar-emoji {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+  margin-right: 20rpx;
+}
+
+.story-emoji,
+.post-emoji {
+  display: inline-block;
+  font-size: 60rpx;
+  margin: 10rpx;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+}
