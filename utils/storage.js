@@ -156,6 +156,67 @@ class StorageManager {
     return learningRecord;
   }
 
+  // 获取面试记录
+  getInterviewRecords() {
+    const data = this.getAllData();
+    return data.interviewRecords || [];
+  }
+
+  // 添加面试记录
+  addInterviewRecord(interview) {
+    const data = this.getAllData();
+    if (!data.interviewRecords) data.interviewRecords = [];
+    
+    const newInterview = {
+      id: interview.id || Date.now().toString(),
+      company: interview.company,
+      position: interview.position,
+      date: interview.date,
+      originalDate: interview.originalDate || interview.date,
+      mood: interview.mood,
+      result: interview.result,
+      summary: interview.summary || '',
+      createTime: interview.createTime || new Date().toISOString(),
+      updateTime: new Date().toISOString()
+    };
+    
+    data.interviewRecords.push(newInterview);
+    this.saveData(data);
+    return newInterview;
+  }
+
+  // 更新面试记录
+  updateInterviewRecord(interview) {
+    const data = this.getAllData();
+    if (!data.interviewRecords) data.interviewRecords = [];
+    
+    const index = data.interviewRecords.findIndex(item => item.id === interview.id);
+    if (index !== -1) {
+      data.interviewRecords[index] = {
+        ...data.interviewRecords[index],
+        ...interview,
+        updateTime: new Date().toISOString()
+      };
+      this.saveData(data);
+      return data.interviewRecords[index];
+    }
+    return null;
+  }
+
+  // 删除面试记录
+  deleteInterviewRecord(interviewId) {
+    const data = this.getAllData();
+    if (!data.interviewRecords) return false;
+    
+    const index = data.interviewRecords.findIndex(item => item.id === interviewId);
+    if (index !== -1) {
+      data.interviewRecords.splice(index, 1);
+      this.saveData(data);
+      return true;
+    }
+    return false;
+  }
+
   // 获取默认数据结构
   getDefaultData() {
     return {
@@ -165,6 +226,7 @@ class StorageManager {
       chatHistory: [],
       skillsData: this.getDefaultSkillsData(),
       learningRecords: [],
+      interviewRecords: [],
       settings: {
         notifications: true,
         theme: 'light'
@@ -203,4 +265,4 @@ class StorageManager {
 
 // 导出单例
 const storageManager = new StorageManager();
-export default storageManager;
+module.exports = storageManager;

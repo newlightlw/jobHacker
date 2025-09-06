@@ -1,0 +1,194 @@
+<view class="growth-container">
+  <!-- 页面头部 -->
+  <view class="growth-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="header-title">成长轨迹</text>
+      <text class="header-subtitle">记录你的求职成长历程</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-cards">
+    <view class="stat-card">
+      <view class="stat-icon interview-icon">📝</view>
+      <view class="stat-info">
+        <text class="stat-number">{{interviewStats.total}}</text>
+        <text class="stat-label">面试次数</text>
+      </view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon success-icon">✅</view>
+      <view class="stat-info">
+        <text class="stat-number">{{interviewStats.success}}</text>
+        <text class="stat-label">成功通过</text>
+      </view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon mood-icon">😊</view>
+      <view class="stat-info">
+        <text class="stat-number">{{interviewStats.avgMood}}</text>
+        <text class="stat-label">平均心情</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加面试记录按钮 -->
+  <view class="add-interview-btn" bindtap="addInterview">
+    <text class="add-icon">+</text>
+    <text class="add-text">添加面试记录</text>
+  </view>
+
+  <!-- 面试时间轴 -->
+  <view class="timeline-container">
+    <view class="timeline-header">
+      <text class="timeline-title">面试旅程</text>
+      <text class="timeline-subtitle">{{interviewList.length}}条记录</text>
+    </view>
+
+    <view class="timeline-list" wx:if="{{interviewList.length > 0}}">
+      <view 
+        class="timeline-item {{index === 0 ? 'first' : ''}} {{index === interviewList.length - 1 ? 'last' : ''}}"
+        wx:for="{{interviewList}}"
+        wx:key="id"
+        bindtap="viewInterview"
+        data-interview="{{item}}"
+      >
+        <!-- 时间轴线条和节点 -->
+        <view class="timeline-line">
+          <view class="timeline-dot {{item.result}}"></view>
+        </view>
+        
+        <!-- 面试内容卡片 -->
+        <view class="interview-card">
+          <view class="card-header">
+            <view class="company-info">
+              <text class="company-name">{{item.company}}</text>
+              <text class="position-name">{{item.position}}</text>
+            </view>
+            <view class="interview-date">{{item.date}}</view>
+          </view>
+          
+          <view class="card-content">
+            <view class="mood-section">
+              <text class="mood-label">面试心情：</text>
+              <text class="mood-emoji">{{item.moodEmoji}}</text>
+              <text class="mood-text">{{item.moodText}}</text>
+            </view>
+            
+            <view class="summary-section" wx:if="{{item.summary}}">
+              <text class="summary-text">{{item.summary}}</text>
+            </view>
+            
+            <view class="result-section">
+              <view class="result-badge {{item.result}}">
+                {{item.resultText}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <view class="empty-icon">📋</view>
+      <text class="empty-title">还没有面试记录</text>
+      <text class="empty-desc">记录你的面试经历，追踪求职进展</text>
+      <button class="empty-btn" bindtap="addInterview">添加第一条记录</button>
+    </view>
+  </view>
+</view>
+
+<!-- 添加/编辑面试记录弹窗 -->
+<view class="interview-modal {{showModal ? 'show' : ''}}" bindtap="closeModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{editingInterview ? '编辑' : '添加'}}面试记录</text>
+      <text class="modal-close" bindtap="closeModal">×</text>
+    </view>
+    
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">公司名称</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入公司名称"
+          value="{{formData.company}}"
+          bindinput="onCompanyInput"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">职位名称</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入职位名称"
+          value="{{formData.position}}"
+          bindinput="onPositionInput"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">面试日期</text>
+        <picker 
+          mode="date" 
+          value="{{formData.date}}" 
+          bindchange="onDateChange"
+        >
+          <view class="picker-input">
+            {{formData.date || '请选择面试日期'}}
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">面试心情</text>
+        <view class="mood-selector">
+          <view 
+            class="mood-option {{formData.mood === item.value ? 'selected' : ''}}"
+            wx:for="{{moodOptions}}"
+            wx:key="value"
+            bindtap="selectMood"
+            data-mood="{{item.value}}"
+          >
+            <text class="mood-emoji">{{item.emoji}}</text>
+            <text class="mood-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">面试结果</text>
+        <view class="result-selector">
+          <view 
+            class="result-option {{formData.result === item.value ? 'selected' : ''}}"
+            wx:for="{{resultOptions}}"
+            wx:key="value"
+            bindtap="selectResult"
+            data-result="{{item.value}}"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">面试总结</text>
+        <textarea 
+          class="form-textarea" 
+          placeholder="记录面试过程、感受和收获..."
+          value="{{formData.summary}}"
+          bindinput="onSummaryInput"
+          maxlength="500"
+        ></textarea>
+        <text class="char-count">{{formData.summary.length}}/500</text>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeModal">取消</button>
+      <button class="save-btn" bindtap="saveInterview">保存</button>
+    </view>
+  </view>
+</view>

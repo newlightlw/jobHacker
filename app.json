@@ -2,6 +2,7 @@
   "pages": [
     "pages/index/index",
     "pages/profile/profile",
+    "pages/profile/growth/growth",
     "pages/fortune/fortune",
     "pages/skills/skills",
     "pages/community/community",
