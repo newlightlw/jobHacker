@@ -38,13 +38,8 @@
   </view>
 
   <!-- 聊天消息区域 -->
-  <scroll-view 
-    class="chat-messages" 
-    scroll-y="true" 
-    scroll-top="{{scrollTop}}"
-    scroll-into-view="{{scrollIntoView}}"
-  >
-    <view class="messages-content">
+  <view class="chat-messages">
+    <view class="messages-content" id="messages-content">
       <!-- 欢迎消息 -->
       <view class="welcome-message" wx:if="{{showWelcome}}">
         <view class="welcome-card">
@@ -129,7 +124,32 @@
         <view class="message-user" wx:if="{{item.type === 'user'}}">
           <view class="message-content">
             <view class="message-bubble user-bubble">
-              <text class="message-text">{{item.content}}</text>
+              <!-- 文字消息 -->
+              <text class="message-text" wx:if="{{!item.isVoice}}">{{item.content}}</text>
+              
+              <!-- 语音消息 -->
+              <view class="voice-message" wx:if="{{item.isVoice}}">
+                <view class="voice-play-area" bindtap="onVoicePlay" data-message-id="{{item.id}}">
+                  <view class="voice-play-btn {{item.isPlaying ? 'playing' : ''}}">
+                    <text>{{item.isPlaying ? '⏸️' : '▶️'}}</text>
+                  </view>
+                  <view class="voice-duration">
+                    <text>{{item.duration}}"</text>
+                  </view>
+                  <view class="voice-waves" wx:if="{{item.isPlaying}}">
+                    <view class="wave" wx:for="{{[1,2,3,4,5]}}" wx:key="*this"></view>
+                  </view>
+                </view>
+                <!-- 语音转写文字（如果有） -->
+                <view class="voice-transcript" wx:if="{{item.hasTranscript && item.voiceText}}">
+                  <text class="transcript-label">转写内容：</text>
+                  <text class="transcript-text">{{item.voiceText}}</text>
+                </view>
+                <!-- 转文字按钮（如果没有转写内容） -->
+                <view class="voice-actions" wx:if="{{!item.hasTranscript}}">
+                  <text class="voice-action-btn" bindlongpress="onVoiceToText" data-message-id="{{item.id}}">转文字</text>
+                </view>
+              </view>
             </view>
             <text class="message-time">{{item.time}}</text>
           </view>
@@ -160,11 +180,11 @@
         </view>
       </view>
     </view>
-  </scroll-view>
+  </view>
 
   <!-- 输入区域 -->
   <view class="chat-input">
-    <view class="input-container">
+    <view class="input-container" wx:if="{{!isVoiceMode}}">
       <view class="input-actions">
         <text class="input-btn" bindtap="onVoiceInputTap">🎤</text>
         <text class="input-btn" bindtap="onEmojiTap">😊</text>
@@ -186,6 +206,53 @@
       >
         发送
       </button>
+    </view>
+    
+    <!-- 语音输入模式 -->
+    <view class="voice-input-container" wx:if="{{isVoiceMode}}">
+      <text class="input-btn" bindtap="onSwitchToText">💬</text>
+      <view class="voice-record-area">
+        <view 
+          class="voice-record-btn {{isRecording ? 'recording' : ''}} {{isCancelMode ? 'cancel' : ''}}"
+          bindtouchstart="onVoiceStart"
+          bindtouchmove="onVoiceMove"
+          bindtouchend="onVoiceEnd"
+          bindtouchcancel="onVoiceCancel"
+        >
+          <text class="voice-btn-text">{{voiceButtonText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 语音录制提示界面 -->
+  <view class="voice-recording-modal {{isRecording ? 'show' : ''}}">
+    <view class="recording-content">
+      <view class="recording-animation">
+        <view class="voice-wave-container">
+          <view class="voice-wave" wx:for="{{voiceWaves}}" wx:key="*this" style="height: {{item}}%"></view>
+        </view>
+        <view class="recording-icon {{isCancelMode ? 'cancel' : ''}}">
+          <text>{{isCancelMode ? '🚫' : '🎤'}}</text>
+        </view>
+      </view>
+      <view class="recording-info">
+        <text class="recording-time">{{recordingTime}}s</text>
+        <text class="recording-tip {{isCancelMode ? 'cancel-tip' : ''}}">{{recordingTip}}</text>
+      </view>
+      <!-- 实时转写文字显示 -->
+      <view class="realtime-transcript" wx:if="{{realtimeText && !isCancelMode}}">
+        <view class="transcript-container">
+          <text class="transcript-title">实时转写：</text>
+          <text class="transcript-content">{{realtimeText}}</text>
+        </view>
+      </view>
+      <view class="volume-indicator">
+        <view class="volume-bar">
+          <view class="volume-fill" style="width: {{volumeLevel}}%"></view>
+        </view>
+        <text class="volume-text">音量: {{Math.floor(volumeLevel)}}%</text>
+      </view>
     </view>
   </view>
 </view>

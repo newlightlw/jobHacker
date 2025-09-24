@@ -43,6 +43,20 @@
       }
     ]
   },
+
+  "plugins": {
+    "WechatSI": {
+      "version": "0.2.2",
+      "provider": "wx069ba97219f66d99"
+    }
+  },
+
+  "permission": {
+    "scope.record": {
+      "desc": "录音权限将用于语音转文字功能"
+    }
+  },
+  "requiredBackgroundModes": ["audio"],
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }
